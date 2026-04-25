@@ -63,6 +63,7 @@ return {
                 "intelephense",
                 "yamlls",
                 "lua_ls",
+                "gopls",
                 -- "ocamllsp",
             },
             automatic_installation = true,
@@ -77,6 +78,17 @@ return {
                 }
             }
         })
+
+        local capabilities = require("cmp_nvim_lsp").default_capabilities()
+        vim.lsp.config("gopls", {
+            capabilities = capabilities,
+            settings = {
+                gopls = {
+                    semanticTokens = true
+                }
+            }
+        })
+        vim.lsp.enable("gopls")
 
         vim.diagnostic.config({
             update_in_insert = true,
