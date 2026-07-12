@@ -25,8 +25,8 @@ return {
             mapping = {
                 ["<C-i>"] = cmp.mapping.select_prev_item(), -- previous suggestion
                 ["<C-e>"] = cmp.mapping.select_next_item(), -- next suggestion
-                ["<C-n>"] = cmp.mapping.scroll_docs(-4),
-                ["<C-o>"] = cmp.mapping.scroll_docs(4),
+                -- ["<C-n>"] = cmp.mapping.scroll_docs(-4),
+                -- ["<C-o>"] = cmp.mapping.scroll_docs(4),
                 ["<C-Space>"] = cmp.mapping.complete(), -- show completion suggestion
                 -- ["<C-e>"] = cmp.mapping.abort(), -- close completion window 
                 ["<CR>"] = cmp.mapping.confirm({ select = false }),

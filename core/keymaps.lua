@@ -39,3 +39,23 @@ vim.api.nvim_create_autocmd("BufWritePre", {
         vim.lsp.buf.format()
     end,
 })
+
+vim.api.nvim_create_user_command("Replace", function(opts)
+    local old = opts.fargs[1]
+    local new = opts.fargs[2]
+    local glob = opts.fargs[3]
+
+    if not old or not new or not glob then
+        vim.notify("Usage :Replace old new glob")
+        return
+    end
+
+    old = vim.fn.escape(old, "/\\")
+    new = vim.fn.escape(new, "/\\")
+
+    vim.cmd("grep " .. old .. " -g " .. glob)
+    vim.cmd("cfdo %s/" .. old .. "/" .. new .. "/g | update")
+end, {
+    nargs = "+",
+    complete = "file"
+})
