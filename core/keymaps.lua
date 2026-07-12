@@ -53,7 +53,7 @@ vim.api.nvim_create_user_command("Replace", function(opts)
     old = vim.fn.escape(old, "/\\")
     new = vim.fn.escape(new, "/\\")
 
-    vim.cmd("grep " .. old .. " -g " .. glob)
+    vim.cmd("grep " .. old .. " -g " .. vim.fn.shellescape(glob))
     vim.cmd("cfdo %s/" .. old .. "/" .. new .. "/g | update")
 end, {
     nargs = "+",
