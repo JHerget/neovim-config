@@ -19,7 +19,6 @@ return {
             snippet = {
                 expand = function(args)
                     luasnip.lsp_expand(args.body)
-                    vim.fn["vsnip#anonymous"](args.body)
                 end,
             },
             mapping = {
@@ -34,7 +33,6 @@ return {
             sources = cmp.config.sources({
                 { name = "nvim_lsp" },
                 { name = "luasnip"  },
-                { name = "vsnip"    },
                 { name = "buffer"   },
                 { name = "path"     },
             }, {

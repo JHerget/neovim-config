@@ -50,11 +50,11 @@ vim.api.nvim_create_user_command("Replace", function(opts)
         return
     end
 
-    old = vim.fn.escape(old, "/\\")
-    new = vim.fn.escape(new, "/\\")
+    local old_esc = vim.fn.escape(old, "/\\")
+    local new_esc = vim.fn.escape(new, "/\\")
 
-    vim.cmd("grep " .. old .. " -g " .. vim.fn.shellescape(glob))
-    vim.cmd("cfdo %s/" .. old .. "/" .. new .. "/g | update")
+    vim.cmd("grep " .. vim.fn.shellescape(old) .. " -g " .. vim.fn.shellescape(glob))
+    vim.cmd("cfdo %s/" .. old_esc .. "/" .. new_esc .. "/g | update")
 end, {
     nargs = "+",
     complete = "file"
