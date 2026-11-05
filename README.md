@@ -1,4 +1,4 @@
-# JHerget NeoVim Configuration 
+# JHerget Neovim Configuration 
 
 ## Install
 1. Clone the repo
