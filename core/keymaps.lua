@@ -27,9 +27,16 @@ vim.keymap.set("n", "<leader><Right>", "<C-w>l") -- move right a window
 
 vim.keymap.set("n", "<C-x>", ":bd<CR>") -- close current buffer
 
--- LSP keymaps
-vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action)
-vim.keymap.set('n', '<leader>sd', vim.diagnostic.open_float)
+-- Diagnostics are available even without an attached LSP client.
+vim.keymap.set("n", "[d", function()
+    vim.diagnostic.jump({ count = -1, float = true })
+end, { desc = "Previous diagnostic" })
+vim.keymap.set("n", "]d", function()
+    vim.diagnostic.jump({ count = 1, float = true })
+end, { desc = "Next diagnostic" })
+vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostics" })
+vim.keymap.set("n", "<leader>sd", vim.diagnostic.open_float, { desc = "Show diagnostics" })
+vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostics to loclist" })
 
 vim.api.nvim_create_augroup("AutoFormatting", { clear = true })
 vim.api.nvim_create_autocmd("BufWritePre", {

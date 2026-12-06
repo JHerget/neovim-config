@@ -16,6 +16,7 @@ local langs = {
      "sql",
      "swift",
      "typescript",
+     "vim",
      "yaml"
  }
 
@@ -27,7 +28,9 @@ return {
      config = function()
          local treesitter = require("nvim-treesitter")
 
-         treesitter.setup()
+         treesitter.setup({
+             install_dir = vim.fn.stdpath("data") .. "/site",
+         })
          treesitter.install(langs)
 
         vim.api.nvim_create_autocmd("FileType", {

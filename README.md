@@ -15,6 +15,13 @@ git clone https://github.com/JHerget/neovim-config.git
     * `brew install tree-sitter-cli`
     * `brew install unzip`
 
+    iOS Specific:
+    * `brew install xcode-build-server`
+    * `brew install xcp`
+    * `brew install xcbeautify`
+    * `brew install jq`
+    * `brew install coreutils`
+
 3. Install Hack nerd font (optional)
 
 ## Setup
@@ -28,4 +35,10 @@ require("neovim-config.core.keymaps")
 2. Set NeoVim as Default Git Editor (optional)
 ```
 git config --global core.editor "nvim"
+```
+
+## Notes
+Generate a build configuration for iOS development:
+```
+xcode-build-server config -project YourProject.xcodeproj -scheme "YourScheme"
 ```
