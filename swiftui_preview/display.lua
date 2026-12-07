@@ -4,21 +4,21 @@ local uv = vim.uv
 function M.check()
   local ok, snacks = pcall(require, "snacks")
   if not ok or not snacks.image or not snacks.image.config.enabled then
-    return nil, "Enable Snacks image support before rendering Swift previews"
+    return nil, "Enable Snacks image support before rendering SwiftUI previews"
   end
   if vim.fn.executable("magick") ~= 1 then return nil, "ImageMagick is required (brew install imagemagick)" end
   local env = snacks.image.terminal.env()
   if not env.supported or not env.placeholders then
-    return nil, "Swift previews require a terminal with Kitty graphics and Unicode placeholders; run :checkhealth snacks"
+    return nil, "SwiftUI previews require a terminal with Kitty graphics and Unicode placeholders; run :checkhealth snacks"
   end
   return true
 end
 
 function M.new()
-  local dir = vim.fn.stdpath("cache") .. "/swift-preview/session-" .. vim.fn.getpid() .. "-" .. uv.hrtime()
+  local dir = vim.fn.stdpath("cache") .. "/swiftui-preview/session-" .. vim.fn.getpid() .. "-" .. uv.hrtime()
   vim.fn.mkdir(dir, "p")
   local owner = { dir = dir, files = {}, sequence = 0, panes = {} }
-  owner.group = vim.api.nvim_create_augroup("SwiftPreviewDisplay" .. uv.hrtime(), {})
+  owner.group = vim.api.nvim_create_augroup("SwiftUIPreviewDisplay" .. uv.hrtime(), {})
   vim.api.nvim_create_autocmd({ "WinClosed", "TabClosed" }, { group = owner.group, callback = function(args)
     for tab, pane in pairs(owner.panes) do
       if (args.event == "WinClosed" and tonumber(args.match) == pane.win)
@@ -75,7 +75,7 @@ function M.present(owner, buf, entry, target)
     if not pane then
       local scratch = vim.api.nvim_create_buf(false, true)
       vim.bo[scratch].bufhidden = "hide"
-      vim.bo[scratch].filetype = "swiftpreview"
+      vim.bo[scratch].filetype = "swiftuipreview"
       local ok, win = pcall(vim.api.nvim_open_win, scratch, false, {
         split = "right", win = vim.api.nvim_tabpage_get_win(tab),
         width = math.max(1, math.floor(vim.o.columns * 0.4)),

@@ -137,7 +137,7 @@ function Client:connect(callback)
   end)
   self:request("initialize", {
     protocolVersion = "2025-11-25", capabilities = vim.empty_dict(),
-    clientInfo = { name = "neovim-swift-preview", version = "0.1.0" },
+    clientInfo = { name = "neovim-swiftui-preview", version = "0.1.0" },
   }, self.opts.initialize_timeout or 15000, function(result, err)
     if err then self:stop(err); return end
     local supported = { ["2024-11-05"] = true, ["2025-03-26"] = true,

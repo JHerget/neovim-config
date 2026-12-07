@@ -9,17 +9,17 @@ function M.setup(opts)
   end
   assert(type(opts.refresh_on_save) == "boolean", "refresh_on_save must be a boolean")
   if instance then instance:close() end
-  instance = require("jherget.swift_preview.controller").new(opts)
-  local group = vim.api.nvim_create_augroup("JhergetSwiftPreview", { clear = true })
+  instance = require("nvim-config.swiftui_preview.controller").new(opts)
+  local group = vim.api.nvim_create_augroup("NvimConfigSwiftUIPreview", { clear = true })
   vim.api.nvim_create_autocmd("BufWritePost", { group = group, pattern = "*.swift",
     callback = function(args) instance:on_save(args.buf) end })
   vim.api.nvim_create_autocmd("BufWipeout", { group = group, callback = function(args)
     instance:clear(args.buf); instance.states[args.buf] = nil
   end })
   vim.api.nvim_create_autocmd("VimLeavePre", { group = group, callback = function() instance:close() end })
-  for name, callback in pairs({ SwiftPreview = M.render_at_cursor, SwiftPreviewAll = M.render_all,
-    SwiftPreviewClear = M.clear, SwiftPreviewHealth = M.health,
-    SwiftPreviewToggleLayout = M.toggle_layout, SwiftPreviewToggleAutoReload = M.toggle_auto_reload }) do
+  for name, callback in pairs({ SwiftUIPreview = M.render_at_cursor, SwiftUIPreviewAll = M.render_all,
+    SwiftUIPreviewClear = M.clear, SwiftUIPreviewHealth = M.health,
+    SwiftUIPreviewToggleLayout = M.toggle_layout, SwiftUIPreviewToggleAutoReload = M.toggle_auto_reload }) do
     vim.api.nvim_create_user_command(name, callback, { desc = name, force = true })
   end
 end
@@ -43,13 +43,13 @@ end
 
 function M.health()
   local current = get()
-  local lines = { "Swift preview", "Developer directory: " .. (vim.env.DEVELOPER_DIR or "xcode-select default") }
+  local lines = { "SwiftUI preview", "Developer directory: " .. (vim.env.DEVELOPER_DIR or "xcode-select default") }
   local _, display_error = current.display.check()
   lines[#lines + 1] = display_error or "Preview image dependencies: ready"
   local ok = pcall(vim.treesitter.language.add, "swift")
   lines[#lines + 1] = "Swift parser: " .. (ok and "ready" or "missing")
   local function report()
-    vim.notify(table.concat(lines, "\n"), vim.log.levels.INFO, { title = "Swift preview health" })
+    vim.notify(table.concat(lines, "\n"), vim.log.levels.INFO, { title = "SwiftUI preview health" })
   end
   vim.system({ "xcrun", "mcp-server", "status", "--format", "json" }, { text = true }, vim.schedule_wrap(function(result)
     if current.closed then return end
@@ -61,7 +61,7 @@ function M.health()
     end
     lines[#lines + 1] = "Headless service: " .. vim.inspect(status)
     if not (status.permission or {}).enabled then report(); return end
-    local xcode = require("jherget.swift_preview.xcode")
+    local xcode = require("nvim-config.swiftui_preview.xcode")
     local settings = xcode.settings()
     lines[#lines + 1] = "Configured project: " .. (settings.projectFile or "discover on first render")
     lines[#lines + 1] = "Configured scheme: " .. (settings.scheme or "Xcode default")

@@ -1,4 +1,4 @@
-local Client = require("jherget.swift_preview.transport")
+local Client = require("nvim-config.swiftui_preview.transport")
 local M = {}
 local Backend = {}
 Backend.__index = Backend
@@ -116,7 +116,7 @@ function Backend:project(file, callback)
   if #candidates == 0 then callback(nil, "No Xcode project found; run :XcodebuildSetup"); return end
   table.sort(candidates)
   if #candidates == 1 then self.choices[dir] = candidates[1]; callback(candidates[1]); return end
-  self:select(candidates, { prompt = "Swift preview workspace:" }, function(choice)
+  self:select(candidates, { prompt = "SwiftUI preview workspace:" }, function(choice)
     if choice then self.choices[dir] = choice; callback(choice)
     else callback(nil, "Workspace selection cancelled") end
   end)
@@ -126,7 +126,7 @@ function Backend:prepare(file, callback)
   self:project(file, function(project, project_error)
     if not project then callback(nil, project_error); return end
     self.client:connect(function(_, err)
-      if err then callback(nil, err .. ". Check headless service and client permissions with :SwiftPreviewHealth"); return end
+      if err then callback(nil, err .. ". Check headless service and client permissions with :SwiftUIPreviewHealth"); return end
       self.client:list_tools(function(tools, list_error)
         if not tools then callback(nil, list_error); return end
         local profile, schema_error = M.validate(tools)

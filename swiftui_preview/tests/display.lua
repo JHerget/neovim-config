@@ -1,5 +1,5 @@
 -- Real Snacks placement regression, with terminal graphics output stubbed.
--- nvim --headless -u NONE -i NONE -l swift_preview/tests/display.lua
+-- nvim --headless -u NONE -i NONE -l swiftui_preview/tests/display.lua
 local root = vim.fn.getcwd()
 package.path = root .. "/../?.lua;" .. root .. "/../?/init.lua;" .. package.path
 vim.opt.runtimepath:append(vim.fn.expand("~/.local/share/nvim/lazy/snacks.nvim"))
@@ -10,7 +10,7 @@ vim.fn.stdpath = function(kind) return kind == "cache" and cache or stdpath(kind
 require("snacks").setup({ image = { enabled = true } })
 Snacks.image.terminal._env = { supported = true, placeholders = true }
 Snacks.image.terminal.request = function() end
-local Display = require("jherget.swift_preview.display")
+local Display = require("nvim-config.swiftui_preview.display")
 local owner = Display.new()
 local source = vim.api.nvim_get_current_buf()
 local tab = vim.api.nvim_get_current_tabpage()
@@ -110,7 +110,7 @@ local ok, err = xpcall(function()
   vim.wait(100)
   assert(vim.api.nvim_win_get_width(pane.win) == 8, "narrow manual width was reset")
   check_width()
-  print("Swift preview: real Snacks loading, width, and vertical-centering regressions passed")
+  print("SwiftUI preview: real Snacks loading, width, and vertical-centering regressions passed")
 end, debug.traceback)
 Snacks.image.image.new = image_new
 Display.remove(owner, entry)

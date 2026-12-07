@@ -38,7 +38,7 @@ return {
         })
 
         vim.api.nvim_create_autocmd("LspAttach", {
-            group = vim.api.nvim_create_augroup("JhergetLspAttach", { clear = true }),
+            group = vim.api.nvim_create_augroup("NvimConfigLspAttach", { clear = true }),
             callback = function(event)
                 set_lsp_keymaps(event.buf)
             end,

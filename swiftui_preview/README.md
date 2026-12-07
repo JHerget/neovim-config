@@ -1,6 +1,6 @@
 # Native SwiftUI previews
 
-The local `jherget.swift_preview` module renders native `#Preview` blocks through
+The local `nvim-config.swiftui_preview` module renders native `#Preview` blocks through
 Xcode's headless MCP service. It needs no Swift package, view modifier, or preview
 host in your app. Existing `XcodebuildPreview*` commands still use the separate
 modifier-based integration.
@@ -34,12 +34,12 @@ xcodebuild.nvim has no project selected.
 
 | Command | Mapping | Action |
 | --- | --- | --- |
-| `:SwiftPreview` | `<leader>xp` | Render the preview under the cursor in inline mode, falling back to the first; render the first in vertical mode |
-| `:SwiftPreviewAll` | `<leader>xP` | Render all previews in the current Swift file |
-| `:SwiftPreviewToggleLayout` | `<leader>xv` | Toggle this Swift buffer between inline previews and a right-side pane |
-| `:SwiftPreviewClear` | `<leader>xc` | Clear this buffer's images and pending work |
-| `:SwiftPreviewHealth` | `<leader>xh` | Inspect service, dependencies, workspace, and tool compatibility |
-| `:SwiftPreviewToggleAutoReload` | `<leader>xr` | Toggle vertical-pane refresh on save for this session |
+| `:SwiftUIPreview` | `<leader>xp` | Render the preview under the cursor in inline mode, falling back to the first; render the first in vertical mode |
+| `:SwiftUIPreviewAll` | `<leader>xP` | Render all previews in the current Swift file |
+| `:SwiftUIPreviewToggleLayout` | `<leader>xv` | Toggle this Swift buffer between inline previews and a right-side pane |
+| `:SwiftUIPreviewClear` | `<leader>xc` | Clear this buffer's images and pending work |
+| `:SwiftUIPreviewHealth` | `<leader>xh` | Inspect service, dependencies, workspace, and tool compatibility |
+| `:SwiftUIPreviewToggleAutoReload` | — | Toggle vertical-pane refresh on save for this session |
 
 Manual render commands save the current buffer, including normal write hooks.
 Rendering is asynchronous and serialized. An edit invalidates pending results;
@@ -72,12 +72,12 @@ the pane act on its source buffer. Previewing the same source in another tab mov
 its pane there.
 
 Close the pane normally to hide it and suspend its save refreshes; render again
-to reopen it. `:SwiftPreviewClear` closes its pane and clears its cached images.
+to reopen it. `:SwiftUIPreviewClear` closes its pane and clears its cached images.
 
 Configuration lives in [`plugins/swift.lua`](../plugins/swift.lua):
 
 ```lua
-require("jherget.swift_preview").setup({
+require("nvim-config.swiftui_preview").setup({
   refresh_on_save = true,
   debounce = 500,
   initialize_timeout = 15000,
@@ -88,10 +88,10 @@ require("jherget.swift_preview").setup({
 `refresh_on_save` defaults to `true` and applies only to the vertical pane.
 Inline previews never reload on save, regardless of this setting. Saving the
 source displayed in an open pane refreshes its first preview after the debounce
-delay. `:SwiftPreviewClear` disables save refresh for that buffer until you render
+delay. `:SwiftUIPreviewClear` disables save refresh for that buffer until you render
 again. Durations are milliseconds.
 
-Use `<leader>xr` to toggle vertical-pane reload on save across buffers without
+Use `:SwiftUIPreviewToggleAutoReload` to toggle vertical-pane reload on save across buffers without
 restarting Neovim. A notification shows whether it is enabled. Disabling it
 cancels scheduled save refreshes; renders already in progress finish normally.
 Enabling it refreshes the visible pane on the next save. The toggle also works
@@ -115,10 +115,10 @@ Run the isolated transport, discovery, scheduler, and placement tests from this
 repository root:
 
 ```sh
-nvim --headless -u NONE -i NONE -l swift_preview/tests/run.lua
+nvim --headless -u NONE -i NONE -l swiftui_preview/tests/run.lua
 ```
 
-For an opt-in live check, run `swift_preview/tests/live.lua` by its absolute path
+For an opt-in live check, run `swiftui_preview/tests/live.lua` by its absolute path
 from a configured Xcode project, passing the Swift source path as its argument.
 This renders through real Xcode and checks real Snacks virtual-line placements;
 terminal graphics output is stubbed, so also inspect images interactively.
