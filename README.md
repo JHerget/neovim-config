@@ -5,7 +5,7 @@
 ```
 mkdir -p ~/.config/nvim/lua
 cd ~/.config/nvim/lua
-git clone https://github.com/JHerget/nvim-config.git nvim-config
+git clone https://github.com/JHerget/neovim-config.git neovim-config
 ```
 
 2. Install Dependencies
@@ -28,9 +28,9 @@ git clone https://github.com/JHerget/nvim-config.git nvim-config
 ## Setup
 1. In `~/.config/nvim/` create a file `init.lua` that contains:
 ```
-require("nvim-config.plugins-setup")
-require("nvim-config.core.options")
-require("nvim-config.core.keymaps")
+require("neovim-config.plugins-setup")
+require("neovim-config.core.options")
+require("neovim-config.core.keymaps")
 ```
 
 2. Set NeoVim as Default Git Editor (optional)

@@ -19,7 +19,7 @@ local function buffer(source)
 end
 
 local function run()
-  local discovery = require("nvim-config.swiftui_preview.discovery")
+  local discovery = require("neovim-config.swiftui_preview.discovery")
   local buf = buffer('// #Preview { Fake() }\nlet text = "#Preview { Fake() }"\n#Preview("Light") {\n ContentView()\n}\n#Preview { @Previewable @State var n = 0; Text("hi") }')
   local blocks, err = discovery.discover(buf)
   check(blocks, err); same(#blocks, 2); same(blocks[1].end_row, 4); same(blocks[2].index, 1)
@@ -31,7 +31,7 @@ local function run()
     check(not result and problem, "ambiguous preview layouts must be rejected")
   end
 
-  local Xcode = require("nvim-config.swiftui_preview.xcode")
+  local Xcode = require("neovim-config.swiftui_preview.xcode")
   same(Xcode.decode({ structuredContent = { snapshot = { path = "/tmp/a.png" } } }), { snapshot = { path = "/tmp/a.png" } })
   same(Xcode.decode({ content = { { type = "text", text = '{"value":42}' } } }), { value = 42 })
   local _, tool_error = Xcode.decode({ isError = true, content = { { type = "text", text = '{"type":"error","data":"Compile failed"}' } } })
@@ -43,7 +43,7 @@ local function run()
   same(Xcode.destination({ destination }, { destination = "uuid", deviceName = "iPhone", os = "27.2", platform = "iOS Simulator" }), destination)
   same(Xcode.destination({ destination, vim.deepcopy(destination) }, { destination = "uuid", deviceName = "iPhone", os = "27.2" }), nil)
 
-  local Client = require("nvim-config.swiftui_preview.transport")
+  local Client = require("neovim-config.swiftui_preview.transport")
   local c = Client.new({ command = { vim.v.progpath, "--headless", "-u", "NONE", "-i", "NONE", "-l", root .. "/swiftui_preview/tests/fixture.lua" }, initialize_timeout = 1000 })
   local ready
   c:connect(function(result, problem) check(result and not problem, problem); ready = true end)
@@ -151,7 +151,7 @@ local function run()
     remove = function(_, entry) if entry.image then removed = removed + 1; entry.image = nil end end,
     move = function() end, close = function() end,
   }
-  local controller = require("nvim-config.swiftui_preview.controller").new({ refresh_on_save = true, debounce = 20 }, {
+  local controller = require("neovim-config.swiftui_preview.controller").new({ refresh_on_save = true, debounce = 20 }, {
     backend = backend, display = display, context_key = function() return context end,
   })
   controller.notify = function() end
@@ -220,7 +220,7 @@ local function run()
     placed = placed + 1; entry.image = "image"; entry.layout = target.layout
     return true
   end
-  controller = require("nvim-config.swiftui_preview.controller").new({ refresh_on_save = true, debounce = 5 }, {
+  controller = require("neovim-config.swiftui_preview.controller").new({ refresh_on_save = true, debounce = 5 }, {
     backend = backend, display = display, context_key = function() return context end,
   })
   controller.notify = function() end
@@ -311,7 +311,7 @@ local function run()
   controller:clear(other); controller:close()
 
   -- Exercise actual cache ownership and placement options without a terminal.
-  local Display = require("nvim-config.swiftui_preview.display")
+  local Display = require("neovim-config.swiftui_preview.display")
   local cache = vim.fn.tempname(); vim.fn.mkdir(cache, "p")
   local stdpath = vim.fn.stdpath
   vim.fn.stdpath = function(kind) return kind == "cache" and cache or stdpath(kind) end
@@ -355,9 +355,9 @@ local function run()
   same(vim.api.nvim_buf_get_lines(buf, 0, -1, false), original_lines)
   check(Display.present(owner, buf, entry, { layout = "pane", tab = tab }), "reopen pane")
   pane = owner.panes[tab]
-  same(require("nvim-config.swiftui_preview.controller").source_buffer({ owner = owner }, 0), vim.api.nvim_get_current_buf())
+  same(require("neovim-config.swiftui_preview.controller").source_buffer({ owner = owner }, 0), vim.api.nvim_get_current_buf())
   vim.api.nvim_set_current_win(pane.win)
-  same(require("nvim-config.swiftui_preview.controller").source_buffer({ owner = owner }, 0), buf)
+  same(require("neovim-config.swiftui_preview.controller").source_buffer({ owner = owner }, 0), buf)
   vim.api.nvim_set_current_win(focus)
   Display.clear_buffer(owner, buf)
   same(owner.panes[tab], nil)

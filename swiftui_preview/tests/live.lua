@@ -14,10 +14,10 @@ require("snacks").setup({ image = { enabled = true } })
 Snacks.image.terminal._env = { name = "headless-test", supported = true, placeholders = true }
 Snacks.image.terminal.request = function() end
 require("xcodebuild").setup({ restore_on_start = false })
-require("nvim-config.swiftui_preview").setup()
+require("neovim-config.swiftui_preview").setup()
 vim.cmd.edit(source)
 vim.bo.filetype = "swift"
-local blocks, problem = require("nvim-config.swiftui_preview.discovery").discover(0)
+local blocks, problem = require("neovim-config.swiftui_preview.discovery").discover(0)
 assert(blocks and #blocks > 0, problem or "No native previews found")
 local original = vim.api.nvim_buf_get_lines(0, 0, -1, false)
 local errors, updated, warnings = {}, 0, {}

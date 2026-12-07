@@ -1,6 +1,6 @@
 # Native SwiftUI previews
 
-The local `nvim-config.swiftui_preview` module renders native `#Preview` blocks through
+The local `neovim-config.swiftui_preview` module renders native `#Preview` blocks through
 Xcode's headless MCP service. It needs no Swift package, view modifier, or preview
 host in your app. Existing `XcodebuildPreview*` commands still use the separate
 modifier-based integration.
@@ -77,7 +77,7 @@ to reopen it. `:SwiftUIPreviewClear` closes its pane and clears its cached image
 Configuration lives in [`plugins/swift.lua`](../plugins/swift.lua):
 
 ```lua
-require("nvim-config.swiftui_preview").setup({
+require("neovim-config.swiftui_preview").setup({
   refresh_on_save = true,
   debounce = 500,
   initialize_timeout = 15000,

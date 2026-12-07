@@ -153,17 +153,17 @@ return {
     },
     config = function()
       require("xcodebuild").setup({})
-      require("nvim-config.swiftui_preview").setup({
+      require("neovim-config.swiftui_preview").setup({
         refresh_on_save = true,
         debounce = 500,
         initialize_timeout = 15000,
         render_timeout = 180000,
       })
       vim.keymap.set("n", "<leader>xp", function()
-        require("nvim-config.swiftui_preview").render_at_cursor()
+        require("neovim-config.swiftui_preview").render_at_cursor()
       end, { desc = "Render native SwiftUI preview at cursor" })
       vim.keymap.set("n", "<leader>xP", function()
-        require("nvim-config.swiftui_preview").render_all()
+        require("neovim-config.swiftui_preview").render_all()
       end, { desc = "Render all native SwiftUI previews" })
       vim.keymap.set("n", "<leader>xv", "<cmd>SwiftUIPreviewToggleLayout<CR>", { desc = "Toggle SwiftUI inline/right pane layout" })
       vim.keymap.set("n", "<leader>xc", "<cmd>SwiftUIPreviewClear<CR>", { desc = "Clear native SwiftUI previews" })

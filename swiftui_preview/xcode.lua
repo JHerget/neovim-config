@@ -1,4 +1,4 @@
-local Client = require("nvim-config.swiftui_preview.transport")
+local Client = require("neovim-config.swiftui_preview.transport")
 local M = {}
 local Backend = {}
 Backend.__index = Backend

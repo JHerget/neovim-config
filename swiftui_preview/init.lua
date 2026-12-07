@@ -9,7 +9,7 @@ function M.setup(opts)
   end
   assert(type(opts.refresh_on_save) == "boolean", "refresh_on_save must be a boolean")
   if instance then instance:close() end
-  instance = require("nvim-config.swiftui_preview.controller").new(opts)
+  instance = require("neovim-config.swiftui_preview.controller").new(opts)
   local group = vim.api.nvim_create_augroup("NvimConfigSwiftUIPreview", { clear = true })
   vim.api.nvim_create_autocmd("BufWritePost", { group = group, pattern = "*.swift",
     callback = function(args) instance:on_save(args.buf) end })
@@ -61,7 +61,7 @@ function M.health()
     end
     lines[#lines + 1] = "Headless service: " .. vim.inspect(status)
     if not (status.permission or {}).enabled then report(); return end
-    local xcode = require("nvim-config.swiftui_preview.xcode")
+    local xcode = require("neovim-config.swiftui_preview.xcode")
     local settings = xcode.settings()
     lines[#lines + 1] = "Configured project: " .. (settings.projectFile or "discover on first render")
     lines[#lines + 1] = "Configured scheme: " .. (settings.scheme or "Xcode default")

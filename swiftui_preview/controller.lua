@@ -1,14 +1,14 @@
 local Controller = {}
 Controller.__index = Controller
-local ns = vim.api.nvim_create_namespace("nvim-config.swiftui-preview")
+local ns = vim.api.nvim_create_namespace("neovim-config.swiftui-preview")
 
 function Controller.new(opts, deps)
   deps = deps or {}
-  local display = deps.display or require("nvim-config.swiftui_preview.display")
+  local display = deps.display or require("neovim-config.swiftui_preview.display")
   local self = setmetatable({ opts = opts, display = display, owner = display.new(),
-    backend = deps.backend or require("nvim-config.swiftui_preview.xcode").new(opts),
-    discovery = deps.discovery or require("nvim-config.swiftui_preview.discovery"),
-    context_key = deps.context_key or require("nvim-config.swiftui_preview.xcode").context_key,
+    backend = deps.backend or require("neovim-config.swiftui_preview.xcode").new(opts),
+    discovery = deps.discovery or require("neovim-config.swiftui_preview.discovery"),
+    context_key = deps.context_key or require("neovim-config.swiftui_preview.xcode").context_key,
     states = {}, queue = {}, pending = {}, pane_targets = {}, closed = false }, Controller)
   self.owner.on_pane_close = function(buf, tab)
     self.pane_targets[tab] = nil
