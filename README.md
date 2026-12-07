@@ -39,14 +39,15 @@ git config --global core.editor "nvim"
 ```
 
 ## Notes
-Run `:XcodeGen init` in your app directory to create `project.json`. It prompts for
-the app name, bundle identifier, and minimum iOS version. Sources are read from
-the current directory, excluding `DerivedData` and `build`.
-Then run `:XcodeGen` to generate the Xcode project from `project.json` and open
-`:XcodebuildSetup` to select the project, scheme, and simulator. The setup also
-generates the build-server configuration when `xcode-build-server` is installed.
-Add your Swift app source files before building.
+Run `:XcodeGen init` in your app directory to create `project.json`.
+Enter the app name, bundle identifier, and minimum iOS version,
+then add your Swift app source files in that directory.
 
-From any buffer, use `:build` for `:XcodebuildBuild` and `:run`
-for `:XcodebuildBuildRun`. These are command-line
-abbreviations that expand when you press Enter or Space.
+Run `:XcodeGen` in Neovim to generate the Xcode project.
+Use `:XcodebuildSetup` or `<leader>xs` to select the project, scheme, and simulator.
+Setup also generates the build-server configuration when `xcode-build-server` is installed.
+
+- `<leader>xr` generates the Xcode project, then builds and runs the app.
+- `<leader>xb` generates the Xcode project, then builds the app.
+
+Build actions wait for generation to succeed.

@@ -93,7 +93,7 @@ function M.present(owner, buf, entry, target)
     previous_entry = pane.entry
     title = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(buf), ":t") .. " — " .. (entry.block.label or "Preview 1")
     destination = pane.buf
-    opts = { inline = false, auto_resize = true, pos = { 1, 0 }, on_update_pre = function(placement)
+    opts = { inline = false, conceal = true, auto_resize = true, pos = { 1, 0 }, on_update_pre = function(placement)
       if owner.panes[target.tab] ~= pane or pane.entry ~= entry
         or not vim.api.nvim_win_is_valid(pane.win) then return end
       local util = require("snacks").image.util
@@ -132,17 +132,6 @@ function M.present(owner, buf, entry, target)
             vim.api.nvim_buf_del_extmark(placement.buf, ns, mark[1])
             break
           end
-        end
-      end
-    end, on_update = function(placement)
-      -- Put the grid above its blank anchor, avoiding an extra top row.
-      local ns = require("snacks").image.placement.ns
-      for _, id in ipairs(placement.eids) do
-        local mark = vim.api.nvim_buf_get_extmark_by_id(placement.buf, ns, id, { details = true })
-        if mark[3] and mark[3].virt_lines then
-          vim.api.nvim_buf_set_extmark(placement.buf, ns, mark[1], mark[2], {
-            id = id, virt_lines = mark[3].virt_lines, virt_lines_above = true,
-          })
         end
       end
     end }

@@ -143,15 +143,48 @@ function Backend:prepare(file, callback)
           local function prepared()
             self:select_run_destination(ctx, callback)
           end
-          local scheme = ctx.settings.scheme
-          if scheme and tools.XcodeSwitchScheme then
-            self:call("XcodeSwitchScheme", { workspaceIdentifier = ctx.workspace, schemeName = scheme }, function(switched, switch_error)
-              if not switched then callback(nil, switch_error); return end
-              prepared()
-            end)
-          else prepared() end
+          self:select_scheme(ctx, workspace.activeScheme, function(selected, scheme_error)
+            if not selected then callback(nil, scheme_error); return end
+            prepared()
+          end)
         end)
       end)
+    end)
+  end)
+end
+
+function Backend:select_scheme(ctx, active_scheme, callback)
+  local function switch(scheme)
+    if not self.tools.XcodeSwitchScheme then
+      callback(nil, "Xcode scheme selection is unavailable; select a scheme with :XcodebuildSetup"); return
+    end
+    self:call("XcodeSwitchScheme", { workspaceIdentifier = ctx.workspace, schemeName = scheme }, function(result, err)
+      if not result then callback(nil, err); return end
+      ctx.active_destination = result.activeDestinationDisplayTitle or ctx.active_destination
+      callback(ctx)
+    end)
+  end
+  if ctx.settings.scheme and ctx.settings.scheme ~= "" then switch(ctx.settings.scheme); return end
+  if active_scheme and active_scheme ~= "" then callback(ctx); return end
+  if not self.tools.XcodeListSchemes then
+    callback(nil, "No active Xcode scheme; select one with :XcodebuildSetup"); return
+  end
+  self:call("XcodeListSchemes", { workspaceIdentifier = ctx.workspace }, function(result, err)
+    if not result then callback(nil, err); return end
+    if result.activeSchemeName and result.activeSchemeName ~= "" then callback(ctx); return end
+    local schemes = result.schemes or {}
+    if #schemes == 0 then
+      callback(nil, "No schemes found in " .. ctx.project .. ". Run :XcodeGen, then :XcodebuildSetup to select the project and scheme."); return
+    end
+    if #schemes == 1 and not result.truncated then
+      switch(schemes[1].disambiguatedName or schemes[1].name); return
+    end
+    self:select(schemes, {
+      prompt = "SwiftUI preview scheme:",
+      format_item = function(scheme) return scheme.disambiguatedName or scheme.name end,
+    }, function(choice)
+      if choice then switch(choice.disambiguatedName or choice.name)
+      else callback(nil, "Scheme selection cancelled") end
     end)
   end)
 end

@@ -43,6 +43,43 @@ local function run()
   same(Xcode.destination({ destination }, { destination = "uuid", deviceName = "iPhone", os = "27.2", platform = "iOS Simulator" }), destination)
   same(Xcode.destination({ destination, vim.deepcopy(destination) }, { destination = "uuid", deviceName = "iPhone", os = "27.2" }), nil)
 
+  -- A fresh generated project may have no configured or active scheme.
+  local backend = Xcode.new({})
+  backend.tools = { XcodeListSchemes = true, XcodeSwitchScheme = true }
+  local scheme_calls, listed, chosen = {}, {}, nil
+  backend.call = function(_, name, args, callback)
+    scheme_calls[#scheme_calls + 1] = { name = name, args = args }
+    if name == "XcodeListSchemes" then callback(listed)
+    else callback({ activeDestinationDisplayTitle = "iPhone" }) end
+  end
+  backend.select = function(_, items, _, callback) callback(chosen and items[chosen]) end
+  local context = { workspace = "workspace1", project = "/tmp/App.xcodeproj", settings = {} }
+  local selected, scheme_problem
+  local function select_scheme(active)
+    scheme_calls, selected, scheme_problem = {}, nil, nil
+    backend:select_scheme(context, active, function(result, problem) selected, scheme_problem = result, problem end)
+  end
+  listed = { schemes = { { name = "App", disambiguatedName = "App (Project)" } } }
+  select_scheme(nil)
+  same(selected, context); same(scheme_calls[2].args.schemeName, "App (Project)")
+  same(context.active_destination, "iPhone")
+  select_scheme("App")
+  same(selected, context); same(#scheme_calls, 0)
+  context.settings.scheme = "Configured"
+  select_scheme(nil)
+  same(scheme_calls[1].name, "XcodeSwitchScheme"); same(scheme_calls[1].args.schemeName, "Configured")
+  context.settings.scheme = nil
+  listed = { schemes = {} }
+  select_scheme(nil)
+  check(not selected and scheme_problem:find("No schemes found", 1, true), "missing scheme explains recovery")
+  listed = { schemes = { { name = "App" }, { name = "Other" } } }
+  chosen = 2
+  select_scheme(nil)
+  same(selected, context); same(scheme_calls[2].args.schemeName, "Other")
+  chosen = nil
+  select_scheme(nil)
+  same(scheme_problem, "Scheme selection cancelled"); same(#scheme_calls, 1)
+
   local Client = require("neovim-config.swiftui_preview.transport")
   local c = Client.new({ command = { vim.v.progpath, "--headless", "-u", "NONE", "-i", "NONE", "-l", root .. "/swiftui_preview/tests/fixture.lua" }, initialize_timeout = 1000 })
   local ready

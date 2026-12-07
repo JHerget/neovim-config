@@ -68,14 +68,19 @@ local ok, err = xpcall(function()
     local height = vim.api.nvim_win_get_height(pane.win)
     local image_height = entry.placement._state.loc.height
     local top = math.max(0, math.floor((height - image_height) / 2))
-    local found
+    local found, overlay
     for _, mark in ipairs(marks(pane.buf)) do
+      if mark[4].virt_text and mark[4].virt_text_win_col == 0 then
+        assert(mark[2] == top, "first image row is not centered")
+        overlay = true
+      end
       if mark[4].virt_lines then
-        assert(mark[2] == top and mark[4].virt_lines_above, "image is not vertically centered")
-        assert(#mark[4].virt_lines == image_height, "unexpected image grid height")
+        assert(mark[2] == top and not mark[4].virt_lines_above, "image rows must follow the visible anchor")
+        assert(#mark[4].virt_lines == image_height - 1, "unexpected image grid height")
         found = true
       end
     end
+    assert(overlay, "first image row must overlay the anchor so topline=1 cannot clip it")
     assert(found, "centered image grid missing")
   end
   check_width()
