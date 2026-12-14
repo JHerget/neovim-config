@@ -25,7 +25,6 @@ git clone https://github.com/JHerget/neovim-config.git neovim-config
 
     Android Specific:
     * `brew install android-cli`
-    *
     ```
     export ANDROID_HOME="$HOME/Library/Android/sdk"
     mkdir -p "$ANDROID_HOME"
