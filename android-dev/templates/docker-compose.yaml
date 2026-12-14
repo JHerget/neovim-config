@@ -1,0 +1,22 @@
+services:
+  android:
+    platform: linux/amd64
+    build: .
+    working_dir: /workspace
+    init: true
+    command: ["sleep", "infinity"]
+    environment:
+      GRADLE_USER_HOME: /root/.gradle
+    volumes:
+      - .:/workspace
+      - gradle-cache:/root/.gradle
+      - android-keys:/root/.android
+      - android-project-cache:/workspace/Android/.gradle
+      - android-kotlin-cache:/workspace/Android/.kotlin
+      - android-build:/workspace/Android/app/build
+volumes:
+  gradle-cache:
+  android-keys:
+  android-project-cache:
+  android-kotlin-cache:
+  android-build:

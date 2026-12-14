@@ -67,6 +67,7 @@ return {
         })
 
         require("mason-lspconfig").setup({
+            automatic_enable = { exclude = { "kotlin_lsp" } },
             ensure_installed = {
                 "dockerls",
                 "jsonls",

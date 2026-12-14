@@ -48,3 +48,7 @@ WRN 2026-12-07T02:51:21.264 c/nvim.36635.0 server_start:197: Failed to start ser
 WRN 2026-12-07T02:51:21.278 c/nvim.36635.0 server_start:197: Failed to start server: operation not permitted: /var/folders/0p/rrtpcxnd22s8v6_sr5c_3cn80000gn/T/nvim.jherget/eK0vFO/nvim.95178.0
 WRN 2026-12-07T02:51:21.291 c/nvim.36635.0 server_start:197: Failed to start server: operation not permitted: /var/folders/0p/rrtpcxnd22s8v6_sr5c_3cn80000gn/T/nvim.jherget/KUBDy0/nvim.95179.0
 WRN 2026-12-07T02:51:21.304 c/nvim.36635.0 server_start:197: Failed to start server: operation not permitted: /var/folders/0p/rrtpcxnd22s8v6_sr5c_3cn80000gn/T/nvim.jherget/Z6RQ7Z/nvim.95180.0
+WRN 2026-12-13T13:31:16.153 c/nvim.36635.0 server_start:197: Failed to start server: operation not permitted: /var/folders/0p/rrtpcxnd22s8v6_sr5c_3cn80000gn/T/nvim.jherget/Ybqmai/nvim.37738.0
+WRN 2026-12-13T14:03:19.770 c/nvim.36635.0 server_start:197: Failed to start server: operation not permitted: /var/folders/0p/rrtpcxnd22s8v6_sr5c_3cn80000gn/T/nvim.jherget/F4zJkY/nvim.48793.0
+WRN 2026-12-13T14:07:29.168 c/nvim.36635.0 server_start:197: Failed to start server: operation not permitted: /var/folders/0p/rrtpcxnd22s8v6_sr5c_3cn80000gn/T/nvim.jherget/eS1SQi/nvim.49398.0
+WRN 2026-12-13T14:09:12.197 c/nvim.36635.0 server_start:197: Failed to start server: operation not permitted: /var/folders/0p/rrtpcxnd22s8v6_sr5c_3cn80000gn/T/nvim.jherget/BzoLKB/nvim.49678.0

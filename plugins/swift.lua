@@ -14,7 +14,7 @@ return {
   {
     "wojciech-kulik/xcodebuild.nvim",
     init = function()
-      require("neovim-config.xcodegen").setup()
+      require("neovim-config.ios-dev").setup()
     end,
     dependencies = {
       "nvim-telescope/telescope.nvim",
@@ -25,14 +25,21 @@ return {
     },
     config = function()
       require("xcodebuild").setup({})
-      local xcodegen = require("neovim-config.xcodegen")
+      local ios_dev = require("neovim-config.ios-dev")
+      local android_dev = require("neovim-config.android-dev")
       vim.keymap.set("n", "<leader>xr", function()
-        xcodegen.generate(function() vim.cmd("XcodebuildBuildRun") end)
-      end, { desc = "Generate Xcode project, build and run" })
+        android_dev.dispatch("run", function()
+          ios_dev.generate(function() vim.cmd("XcodebuildBuildRun") end)
+        end)
+      end, { desc = "Build and run for the current platform" })
       vim.keymap.set("n", "<leader>xb", function()
-        xcodegen.generate(function() vim.cmd("XcodebuildBuild") end)
-      end, { desc = "Generate Xcode project and build" })
-      vim.keymap.set("n", "<leader>xs", "<cmd>XcodebuildSetup<CR>", { desc = "Set up Xcode project and device" })
+        android_dev.dispatch("build", function()
+          ios_dev.generate(function() vim.cmd("XcodebuildBuild") end)
+        end)
+      end, { desc = "Build for the current platform" })
+      vim.keymap.set("n", "<leader>xs", function()
+        android_dev.dispatch("setup", function() vim.cmd("XcodebuildSetup") end)
+      end, { desc = "Select a simulator or emulator" })
       local preview = require("neovim-config.swiftui_preview")
       preview.setup({
         refresh_on_save = true,

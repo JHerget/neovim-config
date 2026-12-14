@@ -9,6 +9,7 @@ local langs = {
      "http",
      "javascript",
      "json",
+     "kotlin",
      "lua",
      "php",
      "python",
